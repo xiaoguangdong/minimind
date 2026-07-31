@@ -116,7 +116,19 @@ def lm_checkpoint(lm_config, weight='full_sft', model=None, optimizer=None, epoc
         return None
 
 
+def _resolve_path(path):
+    if os.path.isabs(path):
+        return path
+    trainer_dir = os.path.dirname(__file__)
+    path_from_trainer = os.path.abspath(os.path.join(trainer_dir, path))
+    if os.path.exists(path_from_trainer):
+        return path_from_trainer
+    return os.path.abspath(path)
+
+
 def init_model(lm_config, from_weight='pretrain', tokenizer_path='../model', save_dir='../out', device='cuda'):
+    tokenizer_path = _resolve_path(tokenizer_path)
+    save_dir = _resolve_path(save_dir)
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path)
     model = MiniMindForCausalLM(lm_config)
 

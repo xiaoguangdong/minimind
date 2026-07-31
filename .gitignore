@@ -1,4 +1,14 @@
+__pycache__/
 model/__pycache__
 out
 website/
 docs-minimind/
+.DS_Store
+.venv/
+checkpoints/
+dataset/*.jsonl
+dataset/*.jsonl.*
+dataset/**/*.jsonl
+dataset/**/*.jsonl.*
+dataset/.mv
+dataset/._____temp/
